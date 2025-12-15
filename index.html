@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW AGE WARRIORS | Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warrior-black: #050507;
+            --warrior-black-deep: #020203;
+            --iron-grey: #0F0F12;
+            --steel-grey: #1A1A1E;
+            --battle-white: #FFFFFF;
+            --victory-red: #C62134;
+            --victory-red-dark: #9E1A29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--warrior-black);
+            color: var(--battle-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #030304 0%, #0a0a0c 50%, #050507 100%);
+        }
+
+        /* Animated Gradient Orbs */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(198, 33, 52, 0.3) 0%, transparent 70%);
+            top: -20%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(198, 33, 52, 0.2) 0%, transparent 70%);
+            bottom: -15%;
+            right: -10%;
+            animation-delay: -7s;
+            animation-duration: 25s;
+        }
+
+        .bg-orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(158, 26, 41, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -14s;
+            animation-duration: 30s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(40px, 30px) scale(1.05);
+            }
+        }
+
+        /* Grid Pattern */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(198, 33, 52, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(198, 33, 52, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+        }
+
+        /* Animated scan line */
+        .bg-scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(198, 33, 52, 0.5), transparent);
+            animation: scanMove 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes scanMove {
+            0% { top: -2px; opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Vignette overlay */
+        .bg-vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+            pointer-events: none;
+        }
+
+        /* Animated corner accents */
+        .corner-accent {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            pointer-events: none;
+        }
+
+        .corner-accent::before,
+        .corner-accent::after {
+            content: '';
+            position: absolute;
+            background: var(--victory-red);
+            opacity: 0.3;
+        }
+
+        .corner-accent.top-left {
+            top: 20px;
+            left: 20px;
+        }
+        .corner-accent.top-left::before {
+            width: 60px;
+            height: 2px;
+            top: 0;
+            left: 0;
+        }
+        .corner-accent.top-left::after {
+            width: 2px;
+            height: 60px;
+            top: 0;
+            left: 0;
+        }
+
+        .corner-accent.top-right {
+            top: 20px;
+            right: 20px;
+        }
+        .corner-accent.top-right::before {
+            width: 60px;
+            height: 2px;
+            top: 0;
+            right: 0;
+        }
+        .corner-accent.top-right::after {
+            width: 2px;
+            height: 60px;
+            top: 0;
+            right: 0;
+        }
+
+        .corner-accent.bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+        .corner-accent.bottom-left::before {
+            width: 60px;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+        }
+        .corner-accent.bottom-left::after {
+            width: 2px;
+            height: 60px;
+            bottom: 0;
+            left: 0;
+        }
+
+        .corner-accent.bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+        .corner-accent.bottom-right::before {
+            width: 60px;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+        }
+        .corner-accent.bottom-right::after {
+            width: 2px;
+            height: 60px;
+            bottom: 0;
+            right: 0;
+        }
+
+        /* Animated diagonal lines */
+        .bg-diagonals {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.03;
+        }
+
+        .diagonal-line {
+            position: absolute;
+            width: 1px;
+            height: 200%;
+            background: linear-gradient(to bottom, transparent, var(--victory-red), transparent);
+            transform: rotate(45deg);
+            animation: diagonalMove 15s linear infinite;
+        }
+
+        .diagonal-line:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .diagonal-line:nth-child(2) { left: 30%; animation-delay: -3s; }
+        .diagonal-line:nth-child(3) { left: 50%; animation-delay: -6s; }
+        .diagonal-line:nth-child(4) { left: 70%; animation-delay: -9s; }
+        .diagonal-line:nth-child(5) { left: 90%; animation-delay: -12s; }
+
+        @keyframes diagonalMove {
+            0% { transform: rotate(45deg) translateY(-50%); }
+            100% { transform: rotate(45deg) translateY(50%); }
+        }
+
+        /* Noise texture */
+        .bg-noise {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.015;
+            pointer-events: none;
+        }
+
+        /* 3D Globe Container */
+        .globe-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vmin;
+            height: 100vmin;
+            max-width: 700px;
+            max-height: 700px;
+            z-index: 1;
+            pointer-events: none;
+            perspective: 1000px;
+        }
+
+        .globe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: translate(-50%, -50%) rotateX(-15deg);
+        }
+
+        .globe-point {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(198, 33, 52, 0.6);
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(198, 33, 52, 0.4);
+            transform-style: preserve-3d;
+        }
+
+        .globe-point.highlight {
+            width: 5px;
+            height: 5px;
+            background: rgba(198, 33, 52, 0.9);
+            box-shadow: 0 0 12px rgba(198, 33, 52, 0.7);
+        }
+
+        /* Globe latitude lines */
+        .globe-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(198, 33, 52, 0.15);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+        }
+
+        /* Globe meridian lines */
+        .globe-meridian {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(198, 33, 52, 0.1);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+        }
+
+        /* Globe glow effect */
+        .globe-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            background: radial-gradient(circle, rgba(198, 33, 52, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Globe core */
+        .globe-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20%;
+            height: 20%;
+            background: radial-gradient(circle, rgba(198, 33, 52, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        /* Orbiting particle */
+        .orbit-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(198, 33, 52, 0.8) 50%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(198, 33, 52, 0.8), 0 0 40px rgba(198, 33, 52, 0.4);
+            transform-style: preserve-3d;
+        }
+
+        .orbit-trail {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed rgba(198, 33, 52, 0.2);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+        }
+
+        /* Interactive glow that follows cursor */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(198, 33, 52, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .cursor-glow.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .globe-container {
+                width: 90vmin;
+                height: 90vmin;
+            }
+        }
+
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--battle-white);
+            text-shadow: 0 0 60px rgba(198, 33, 52, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--victory-red);
+            text-shadow: 
+                0 0 20px rgba(198, 33, 52, 0.5),
+                0 0 40px rgba(198, 33, 52, 0.3);
+            position: relative;
+        }
+
+        /* Launch Announcement */
+        .launch-announcement {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .launch-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--steel-grey);
+            margin-bottom: 10px;
+        }
+
+        .launch-date {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--battle-white);
+        }
+
+        /* Countdown Timer */
+        .countdown-section {
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .countdown {
+            display: flex;
+            gap: clamp(15px, 4vw, 40px);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: clamp(80px, 15vw, 140px);
+        }
+
+        .countdown-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1;
+            color: var(--battle-white);
+            position: relative;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, var(--iron-grey) 0%, var(--warrior-black) 100%);
+            border: 1px solid var(--steel-grey);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover .countdown-value {
+            border-color: var(--victory-red);
+            box-shadow: 0 0 30px rgba(198, 33, 52, 0.2);
+        }
+
+        .countdown-value::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--victory-red);
+            box-shadow: 0 0 15px rgba(198, 33, 52, 0.6);
+        }
+
+        .countdown-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--steel-grey);
+        }
+
+        /* Motivational Quote */
+        .quote-section {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .quote {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--battle-white);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .quote-sub {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--steel-grey);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .cta-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: var(--steel-grey);
+            margin-bottom: 25px;
+            letter-spacing: 0.05em;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: var(--iron-grey);
+            border: 1px solid var(--steel-grey);
+            border-right: none;
+            color: var(--battle-white);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-input::placeholder {
+            color: var(--steel-grey);
+        }
+
+        .email-input:focus {
+            border-color: var(--victory-red);
+            background: var(--warrior-black);
+        }
+
+        .submit-btn {
+            padding: 18px 35px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--victory-red);
+            color: var(--battle-white);
+            border: 1px solid var(--victory-red);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(198, 33, 52, 0.4);
+        }
+
+        .submit-btn:hover {
+            background: var(--victory-red-dark);
+            border-color: var(--victory-red-dark);
+            box-shadow: 0 0 30px rgba(198, 33, 52, 0.6);
+        }
+
+        @media (max-width: 500px) {
+            .email-input {
+                border-right: 1px solid var(--steel-grey);
+                border-bottom: none;
+            }
+            .submit-btn {
+                width: 100%;
+            }
+        }
+
+        .or-divider {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--steel-grey);
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-email {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--battle-white);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: var(--victory-red);
+        }
+
+        /* Social Links */
+        .social-section {
+            text-align: center;
+            animation: fadeIn 1s ease-out 1.1s both;
+        }
+
+        .social-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--steel-grey);
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--iron-grey);
+            border: 1px solid var(--steel-grey);
+            color: var(--battle-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--victory-red);
+            background: var(--victory-red);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(198, 33, 52, 0.5);
+        }
+
+        .social-link svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .footer-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--steel-grey);
+            letter-spacing: 0.1em;
+        }
+
+        /* Floating Elements */
+        .floating-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--victory-red);
+            padding: 15px 25px;
+            z-index: 100;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(198, 33, 52, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-badge span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--battle-white);
+        }
+
+        @media (max-width: 768px) {
+            .floating-badge {
+                display: none;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: var(--iron-grey);
+            border: 1px solid var(--victory-red);
+            padding: 20px 30px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(198, 33, 52, 0.3);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success-message p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--battle-white);
+        }
+
+        /* Helmet Icon Animation */
+        .helmet-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 10px rgba(198, 33, 52, 0.4)); 
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(198, 33, 52, 0.7)); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <!-- Animated Gradient Orbs -->
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        
+        <!-- Grid Pattern -->
+        <div class="bg-grid"></div>
+        
+        <!-- Animated Scan Line -->
+        <div class="bg-scanline"></div>
+        
+        <!-- Diagonal Lines -->
+        <div class="bg-diagonals">
+            <div class="diagonal-line"></div>
+            <div class="diagonal-line"></div>
+            <div class="diagonal-line"></div>
+            <div class="diagonal-line"></div>
+            <div class="diagonal-line"></div>
+        </div>
+        
+        <!-- Noise Texture -->
+        <div class="bg-noise"></div>
+        
+        <!-- Vignette -->
+        <div class="bg-vignette"></div>
+    </div>
+    
+    <!-- Corner Accents -->
+    <div class="corner-accent top-left"></div>
+    <div class="corner-accent top-right"></div>
+    <div class="corner-accent bottom-left"></div>
+    <div class="corner-accent bottom-right"></div>
+    
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+    
+    <!-- 3D Globe -->
+    <div class="globe-container" id="globe-container">
+        <div class="globe-glow"></div>
+        <div class="globe-core"></div>
+        <div class="globe" id="globe">
+            <!-- Globe points and rings will be generated by JavaScript -->
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Spartan Helmet Icon -->
+        <svg class="helmet-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5C30 5 15 25 15 50C15 60 18 70 25 78L25 95L35 90L35 82C40 85 45 86 50 86C55 86 60 85 65 82L65 90L75 95L75 78C82 70 85 60 85 50C85 25 70 5 50 5ZM35 50C35 45 38 40 43 38L43 65C38 63 35 58 35 50ZM57 65L57 38C62 40 65 45 65 50C65 58 62 63 57 65Z" fill="#C62134"/>
+            <path d="M50 10C33 10 20 27 20 50C20 58 22 66 28 73L28 85L32 83L32 78C38 82 44 84 50 84C56 84 62 82 68 78L68 83L72 85L72 73C78 66 80 58 80 50C80 27 67 10 50 10Z" fill="#1E1E21"/>
+            <path d="M40 45L40 62C44 64 47 65 50 65C53 65 56 64 60 62L60 45C60 40 55 36 50 36C45 36 40 40 40 45Z" fill="#0A0A0C"/>
+        </svg>
+
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <h1 class="brand-name">NEW AGE WARRIORS</h1>
+            <p class="tagline">Modern Resilience</p>
+        </div>
+
+        <!-- Launch Announcement -->
+        <div class="launch-announcement">
+            <p class="launch-text">Website Launch</p>
+            <p class="launch-date">December 22, 2025</p>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-section">
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Motivational Quote -->
+        <div class="quote-section">
+            <p class="quote">DISCIPLINE > EMOTION</p>
+            <p class="quote-sub">Evolve into the strongest version of yourself — physically and mentally. The Battle Ready System is almost here.</p>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <p class="cta-text">Be the first to know when we launch. Join the movement.</p>
+            <form class="email-form" id="notify-form">
+                <input type="email" class="email-input" placeholder="Enter your email" required>
+                <button type="submit" class="submit-btn">Notify Me</button>
+            </form>
+            <div class="success-message" id="success-message">
+                <p>🔥 You're in. Get ready to become Battle Ready.</p>
+            </div>
+            <p class="or-divider">— OR —</p>
+            <a href="mailto:dilshan@newagewarriors.com.au" class="contact-email">dilshan@newagewarriors.com.au</a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-section">
+            <p class="social-label">Follow The Journey</p>
+            <div class="social-links">
+                <!-- Facebook -->
+                <a href="https://facebook.com/groups/3898675757012473/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@dilshan_delpachithra" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+                <!-- YouTube -->
+                <a href="https://youtube.com/@dilshandelpachithra" class="social-link" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/dilshan-delpachithra-48771a315" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/new.agewarriors" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Badge -->
+    <div class="floating-badge">
+        <span>Never FKN Miss</span>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const launchDate = new Date('December 22, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Initial call and interval
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Form submission
+        document.getElementById('notify-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const successMessage = document.getElementById('success-message');
+            
+            // Hide form and show success message
+            form.style.display = 'none';
+            successMessage.classList.add('show');
+        });
+
+        // ========================================
+        // 3D INTERACTIVE GLOBE
+        // ========================================
+
+        const globe = document.getElementById('globe');
+        const globeContainer = document.getElementById('globe-container');
+        const cursorGlow = document.getElementById('cursor-glow');
+
+        // Globe configuration
+        const globeRadius = 45; // percentage of container
+        const latitudeLines = 8;
+        const longitudeLines = 12;
+        const pointsPerLatitude = 24;
+
+        // Create globe points
+        function createGlobePoints() {
+            // Create latitude rings of points
+            for (let lat = -80; lat <= 80; lat += 20) {
+                const latRad = (lat * Math.PI) / 180;
+                const ringRadius = Math.cos(latRad) * globeRadius;
+                const y = Math.sin(latRad) * globeRadius;
+
+                for (let lon = 0; lon < 360; lon += 15) {
+                    const lonRad = (lon * Math.PI) / 180;
+                    const x = Math.cos(lonRad) * ringRadius;
+                    const z = Math.sin(lonRad) * ringRadius;
+
+                    const point = document.createElement('div');
+                    point.className = 'globe-point' + (Math.random() > 0.85 ? ' highlight' : '');
+                    point.style.left = '50%';
+                    point.style.top = '50%';
+                    point.style.transform = `translate(-50%, -50%) translate3d(${x}%, ${y}%, ${z}%)`;
+                    point.dataset.x = x;
+                    point.dataset.y = y;
+                    point.dataset.z = z;
+                    globe.appendChild(point);
+                }
+            }
+
+            // Add poles
+            const poleTop = document.createElement('div');
+            poleTop.className = 'globe-point highlight';
+            poleTop.style.left = '50%';
+            poleTop.style.top = '50%';
+            poleTop.style.transform = `translate(-50%, -50%) translate3d(0, ${globeRadius}%, 0)`;
+            globe.appendChild(poleTop);
+
+            const poleBottom = document.createElement('div');
+            poleBottom.className = 'globe-point highlight';
+            poleBottom.style.left = '50%';
+            poleBottom.style.top = '50%';
+            poleBottom.style.transform = `translate(-50%, -50%) translate3d(0, ${-globeRadius}%, 0)`;
+            globe.appendChild(poleBottom);
+        }
+
+        // Create latitude rings (horizontal circles)
+        function createLatitudeRings() {
+            for (let lat = -60; lat <= 60; lat += 30) {
+                const latRad = (lat * Math.PI) / 180;
+                const ringRadius = Math.cos(latRad) * globeRadius;
+                const y = Math.sin(latRad) * globeRadius;
+
+                const ring = document.createElement('div');
+                ring.className = 'globe-ring';
+                ring.style.width = `${ringRadius * 2}%`;
+                ring.style.height = `${ringRadius * 2}%`;
+                ring.style.transform = `translate(-50%, -50%) translate3d(0, ${y}%, 0) rotateX(90deg)`;
+                globe.appendChild(ring);
+            }
+        }
+
+        // Create meridian lines (vertical circles)
+        function createMeridians() {
+            for (let lon = 0; lon < 180; lon += 30) {
+                const lonRad = (lon * Math.PI) / 180;
+
+                const meridian = document.createElement('div');
+                meridian.className = 'globe-meridian';
+                meridian.style.width = `${globeRadius * 2}%`;
+                meridian.style.height = `${globeRadius * 2}%`;
+                meridian.style.transform = `translate(-50%, -50%) rotateY(${lon}deg)`;
+                globe.appendChild(meridian);
+            }
+        }
+
+        // Create orbiting particles
+        function createOrbitParticles() {
+            const orbitCount = 2;
+            for (let i = 0; i < orbitCount; i++) {
+                // Create orbit trail
+                const orbitTrail = document.createElement('div');
+                orbitTrail.className = 'orbit-trail';
+                orbitTrail.style.width = `${globeRadius * 2.4 + i * 10}%`;
+                orbitTrail.style.height = `${globeRadius * 2.4 + i * 10}%`;
+                orbitTrail.style.left = '50%';
+                orbitTrail.style.top = '50%';
+                orbitTrail.style.transform = `translate(-50%, -50%) rotateX(${60 + i * 30}deg) rotateY(${i * 45}deg)`;
+                globe.appendChild(orbitTrail);
+
+                // Create orbiting particle
+                const particle = document.createElement('div');
+                particle.className = 'orbit-particle';
+                particle.id = `orbit-particle-${i}`;
+                particle.dataset.orbitRadius = globeRadius * 1.2 + i * 5;
+                particle.dataset.orbitTilt = 60 + i * 30;
+                particle.dataset.orbitOffset = i * 45;
+                particle.dataset.speed = 0.5 + i * 0.3;
+                globe.appendChild(particle);
+            }
+        }
+
+        // Initialize globe
+        createGlobePoints();
+        createLatitudeRings();
+        createMeridians();
+        createOrbitParticles();
+
+        // Animation state
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let targetX = mouseX;
+        let targetY = mouseY;
+        let autoRotation = 0;
+        let isDragging = false;
+        let velocityX = 0;
+        let velocityY = 0;
+        let rotationX = -15;
+        let rotationY = 0;
+
+        // Smooth interpolation
+        function lerp(start, end, factor) {
+            return start + (end - start) * factor;
+        }
+
+        // Update globe rotation based on interaction
+        function updateGlobe() {
+            // Smooth mouse following
+            mouseX = lerp(mouseX, targetX, 0.06);
+            mouseY = lerp(mouseY, targetY, 0.06);
+
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            // Calculate rotation based on mouse/touch position
+            const deltaX = (mouseX - centerX) / centerX;
+            const deltaY = (mouseY - centerY) / centerY;
+
+            // Apply velocity with damping
+            if (!isDragging) {
+                velocityX *= 0.98;
+                velocityY *= 0.98;
+                autoRotation += 0.15; // Slow auto-rotation
+            }
+
+            rotationY = lerp(rotationY, deltaX * 40 + autoRotation + velocityX, 0.08);
+            rotationX = lerp(rotationX, -15 + deltaY * -20 + velocityY, 0.08);
+
+            // Apply transform to globe
+            globe.style.transform = `translate(-50%, -50%) rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+
+            // Update cursor glow
+            cursorGlow.style.left = mouseX + 'px';
+            cursorGlow.style.top = mouseY + 'px';
+
+            // Update orbiting particles
+            const time = Date.now() * 0.001;
+            document.querySelectorAll('.orbit-particle').forEach((particle, index) => {
+                const radius = parseFloat(particle.dataset.orbitRadius);
+                const tilt = parseFloat(particle.dataset.orbitTilt);
+                const offset = parseFloat(particle.dataset.orbitOffset);
+                const speed = parseFloat(particle.dataset.speed);
+
+                const angle = time * speed + offset;
+                const x = Math.cos(angle) * radius;
+                const z = Math.sin(angle) * radius;
+                const y = Math.sin(angle) * radius * Math.sin(tilt * Math.PI / 180) * 0.3;
+
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.transform = `translate(-50%, -50%) translate3d(${x}%, ${y}%, ${z}%)`;
+            });
+
+            requestAnimationFrame(updateGlobe);
+        }
+
+        // Mouse/Touch handlers
+        let lastX = 0;
+        let lastY = 0;
+
+        function handleStart(x, y) {
+            isDragging = true;
+            lastX = x;
+            lastY = y;
+            cursorGlow.classList.add('active');
+        }
+
+        function handleMove(x, y) {
+            targetX = x;
+            targetY = y;
+
+            if (isDragging) {
+                const deltaX = x - lastX;
+                const deltaY = y - lastY;
+                velocityX += deltaX * 0.5;
+                velocityY += deltaY * 0.2;
+                lastX = x;
+                lastY = y;
+            }
+        }
+
+        function handleEnd() {
+            isDragging = false;
+            cursorGlow.classList.remove('active');
+        }
+
+        // Mouse events
+        document.addEventListener('mousedown', (e) => handleStart(e.clientX, e.clientY));
+        document.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+        document.addEventListener('mouseup', handleEnd);
+        document.addEventListener('mouseleave', () => {
+            handleEnd();
+            targetX = window.innerWidth / 2;
+            targetY = window.innerHeight / 2;
+        });
+
+        // Touch events
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handleStart(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handleMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            handleEnd();
+            targetX = window.innerWidth / 2;
+            targetY = window.innerHeight / 2;
+        });
+
+        // Device orientation for mobile
+        function handleDeviceOrientation(e) {
+            if (e.gamma !== null && e.beta !== null && !isDragging) {
+                const tiltX = e.gamma / 45;
+                const tiltY = (e.beta - 45) / 45;
+                
+                targetX = window.innerWidth / 2 + (tiltX * window.innerWidth * 0.4);
+                targetY = window.innerHeight / 2 + (tiltY * window.innerHeight * 0.4);
+            }
+        }
+
+        // Request device orientation permission for iOS
+        if (typeof DeviceOrientationEvent !== 'undefined' && 
+            typeof DeviceOrientationEvent.requestPermission === 'function') {
+            document.body.addEventListener('click', function() {
+                DeviceOrientationEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            window.addEventListener('deviceorientation', handleDeviceOrientation);
+                        }
+                    })
+                    .catch(console.error);
+            }, { once: true });
+        } else {
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
+        }
+
+        // Start animation
+        updateGlobe();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            targetX = window.innerWidth / 2;
+            targetY = window.innerHeight / 2;
+        });
+    </script>
+</body>
+</html>
+
+
